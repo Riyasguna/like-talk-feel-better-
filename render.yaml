@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: like-agora-token-server
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npx tsx token-server.ts
+    healthCheckPath: /health
+    envVars:
+      - key: AGORA_APP_ID
+        sync: false
+      - key: AGORA_APP_CERTIFICATE
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false

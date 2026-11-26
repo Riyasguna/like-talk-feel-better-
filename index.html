@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/jpeg" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/favicon.ico" />
+    <title>LIKE — Talk &amp; Feel Better</title>
+    <meta
+      name="description"
+      content="LIKE — Talk &amp; Feel Better. 1-to-1 Audio &amp; Video Call App in Tamil and English with verified listeners, instant calling, and transparent wallet payouts."
+    />
+    <meta property="og:title" content="LIKE — Talk &amp; Feel Better" />
+    <meta
+      property="og:description"
+      content="LIKE — Talk &amp; Feel Better. 1-to-1 Audio &amp; Video Call App in Tamil and English with verified listeners, instant calling, and transparent wallet payouts."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <style>
+      html,body{background-color:#F8FAFC;color:#0F172A;margin:0}
+      @keyframes likePulse{0%,100%{opacity:.55}50%{opacity:.9}}
+      .like-boot-pulse{animation:likePulse 1.2s ease-in-out infinite}
+    </style>
+  </head>
+  <body class="bg-[#F8FAFC] text-slate-900 antialiased selection:bg-[#0082FB]/15 selection:text-[#0F172A]">
+    <div id="root">
+      <div style="min-height:100vh;background:#F8FAFC;font-family:system-ui,-apple-system,sans-serif;color:#0F172A">
+        <div style="height:56px;background:linear-gradient(90deg,#0082FB 0%,#6344F5 52%,#A033FF 100%);display:flex;align-items:center;padding:0 16px;color:#fff;box-shadow:0 2px 10px rgba(0,130,251,.18)">
+          <div style="display:flex;align-items:center;gap:8px">
+            <div style="width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px">&#9829;</div>
+            <div style="display:flex;flex-direction:column;line-height:1.1">
+              <span style="font-weight:900;font-size:17px;letter-spacing:.03em">LIKE</span>
+              <span style="font-weight:700;font-size:10px;opacity:.88">Talk &amp; Feel Better</span>
+            </div>
+          </div>
+        </div>
+        <div style="max-width:1120px;margin:0 auto;padding:20px 16px">
+          <div class="like-boot-pulse" style="height:104px;border-radius:24px;background:linear-gradient(135deg,#0F172A 0%,#1B124A 52%,#2B1055 100%);margin-bottom:16px"></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px">
+            <div class="like-boot-pulse" style="height:164px;border-radius:20px;background:#FFFFFF;border:1px solid #E2E8F0"></div>
+            <div class="like-boot-pulse" style="height:164px;border-radius:20px;background:#FFFFFF;border:1px solid #E2E8F0"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script src="https://sdk.cashfree.com/js/v3/cashfree.js" defer></script>
+  </body>
+</html>

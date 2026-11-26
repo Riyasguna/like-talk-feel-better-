@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/get-token", "destination": "/api/get-token" },
+    { "source": "/get-video-token", "destination": "/api/get-video-token" }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Private user account profile, wallet balance, bonus tracking, and safety settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["user", "listener", "admin"] },
+        "photoUrl": { "type": "string", "maxLength": 1024 },
+        "age": { "type": "number" },
+        "balanceRs": { "type": "number" },
+        "freeMinutesUsed": { "type": "number" },
+        "freeBonusClaimed": { "type": "boolean" },
+        "blockedUserIds": { "type": "array" },
+        "notificationsEnabled": { "type": "boolean" },
+        "fcmToken": { "type": "string", "maxLength": 512 },
+        "isOnline": { "type": "boolean" },
+        "isLive": { "type": "boolean" },
+        "activeCallId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "role", "balanceRs", "freeMinutesUsed", "freeBonusClaimed", "createdAt", "updatedAt"]
+    },
+    "UserPrivatePii": {
+      "title": "UserPrivatePii",
+      "description": "Isolated user PII (email, phone, UPI) accessible only to owner and admin",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "upiId": { "type": "string", "maxLength": 100 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted admin role marker document",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Listener": {
+      "title": "Listener",
+      "description": "Public listener card profile without unmasked IDs or raw PII",
+      "type": "object",
+      "properties": {
+        "listenerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "ageYears": { "type": "number" },
+        "profilePhotoUrl": { "type": "string", "maxLength": 1024 },
+        "verificationStatus": { "type": "string", "enum": ["none", "pending", "verified", "rejected"] },
+        "totalRating": { "type": "number" },
+        "ratingCount": { "type": "number" },
+        "avgRating": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "blocked_temp", "blocked_permanent"] },
+        "blockReason": { "type": "string", "maxLength": 300 },
+        "blockDuration": { "type": "string", "enum": ["", "1D", "3D", "7D", "Permanent"] },
+        "blockedAt": { "type": "string", "format": "date-time" },
+        "blockedUntil": { "type": "string", "format": "date-time" },
+        "blockedBy": { "type": "string", "maxLength": 128 },
+        "blockHistoryCount": { "type": "number" },
+        "isOnline": { "type": "boolean" },
+        "isLive": { "type": "boolean" },
+        "audioAvailable": { "type": "boolean" },
+        "videoAvailable": { "type": "boolean" },
+        "audioRatePerMin": { "type": "number" },
+        "videoRatePerMin": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["listenerId", "userId", "fullName", "ageYears", "verificationStatus", "status", "audioRatePerMin", "videoRatePerMin", "updatedAt"]
+    },
+    "ListenerVerification": {
+      "title": "ListenerVerification",
+      "description": "Restricted listener verification metadata with masked Aadhaar XXXX XXXX 1234 only",
+      "type": "object",
+      "properties": {
+        "listenerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "ageYears": { "type": "number" },
+        "profilePhotoUrl": { "type": "string", "maxLength": 1024 },
+        "aadhaarMasked": { "type": "string", "pattern": "^XXXX XXXX [0-9]{4}$", "maxLength": 32 },
+        "verificationStatus": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["listenerId", "userId", "fullName", "ageYears", "aadhaarMasked", "verificationStatus", "submittedAt", "updatedAt"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "1-to-1 Paid Chat metadata between a user and a listener",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "listenerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "listenerUserId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "freeChatCount": { "type": "number" },
+        "paidChatCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "listenerId", "listenerUserId", "freeChatCount", "paidChatCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual 1-to-1 chat message stored in subcollection",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderRole": { "type": "string", "enum": ["user", "listener"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "isFree": { "type": "boolean" },
+        "priceRs": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderRole", "text", "isFree", "priceRs", "createdAt"]
+    },
+    "ChatEarning": {
+      "title": "ChatEarning",
+      "description": "Split ledger record for each paid chat message",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "listenerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "messageId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "amountRs": { "type": "number" },
+        "listenerEarnedRs": { "type": "number" },
+        "adminCommissionRs": { "type": "number" },
+        "listenerPercent": { "type": "number" },
+        "adminPercent": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "userId", "listenerId", "messageId", "amountRs", "listenerEarnedRs", "adminCommissionRs", "listenerPercent", "adminPercent", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User or listener safety report submitted for admin review",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reportedId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reportedName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "source": { "type": "string", "enum": ["profile", "history", "chat"] },
+        "reason": { "type": "string", "enum": ["Abuse", "Contact Ask", "Fake Photo", "Harassment", "Spam", "Other"] },
+        "details": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["Open", "Reviewed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reportedId", "reportedName", "source", "reason", "status", "createdAt"]
+    },
+    "Withdrawal": {
+      "title": "Withdrawal",
+      "description": "Listener UPI payout request with Pending/Approved/Rejected lifecycle",
+      "type": "object",
+      "properties": {
+        "listenerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "listenerUserId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "listenerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "amountRs": { "type": "number" },
+        "feeRs": { "type": "number" },
+        "netAmountRs": { "type": "number" },
+        "upiId": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["listenerId", "listenerUserId", "listenerName", "amountRs", "feeRs", "netAmountRs", "upiId", "status", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app and push notification item per user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "type": { "type": "string", "enum": ["chat", "call", "recharge", "withdraw", "verified", "block", "promo"] },
+        "isRead": { "type": "boolean" },
+        "targetTab": { "type": "string", "enum": ["home", "calls", "wallet", "profile", "chat"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "type", "isRead", "targetTab", "date"]
+    },
+    "CommissionConfig": {
+      "title": "CommissionConfig",
+      "description": "Dynamic platform commission percentages for future calls and chats",
+      "type": "object",
+      "properties": {
+        "listenerPercent": { "type": "number" },
+        "adminPercent": { "type": "number" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["listenerPercent", "adminPercent", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Admin authorization lookup documents"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User account state, wallet, bonus and free minutes tracking"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivatePii" },
+      "description": "Isolated user PII (phone, email, UPI)"
+    },
+    "/listeners/{listenerId}": {
+      "schema": { "$ref": "#/entities/Listener" },
+      "description": "Public listener status, ratings, verification badge and call availability"
+    },
+    "/listeners/{listenerId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/ListenerVerification" },
+      "description": "Masked verification info for admin and owner only"
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/Chat" },
+      "description": "1-to-1 Paid Chat room metadata per user-listener pair"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a 1-to-1 Paid Chat room"
+    },
+    "/chatEarnings/{earningId}": {
+      "schema": { "$ref": "#/entities/ChatEarning" },
+      "description": "Per-message dynamic commission split ledger"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Safety reports for admin review"
+    },
+    "/withdrawals/{withdrawId}": {
+      "schema": { "$ref": "#/entities/Withdrawal" },
+      "description": "Listener withdrawal payout requests"
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User notifications list"
+    },
+    "/appConfig/{docId}": {
+      "schema": { "$ref": "#/entities/CommissionConfig" },
+      "description": "Dynamic platform configuration such as appConfig/commission"
+    }
+  }
+}

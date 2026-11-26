@@ -1,0 +1,11 @@
+{
+  "name": "LIKE — Talk & Feel Better",
+  "description": "LIKE — Talk & Feel Better. 1-to-1 Audio & Video Call App in Tamil and English with verified listeners, instant calling, and transparent wallet payouts.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
